@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BidBook — Industrial Mechanical &amp; Structural Estimating</title>
+  <meta name="description" content="Cinematic precision for heavy industrial estimators. Pipe supports, piping unit rates, structured AI drawing takeoffs, and formula-live 13-tab master Excel workbooks.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- TOP NAVIGATION -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand" aria-label="BidBook Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="18" cy="18" r="16" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.38"/>
+            <path d="M10 24L18 9L26 24H22.2L18 16L13.8 24H10Z" fill="currentColor"/>
+            <path d="M13 24H23" stroke="#EC5B17" stroke-width="2.2" stroke-linecap="square"/>
+            <circle cx="18" cy="10" r="1.8" fill="#EC5B17"/>
+          </svg>
+        </span>
+        <span class="brand-word">BIDBOOK</span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-sub">Industrial<br>Estimating</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#top" class="nav-link is-active">Home</a>
+        <a href="#modules" class="nav-link">Calculators</a>
+        <a href="#sandbox" class="nav-link">Live Math</a>
+        <a href="#pipeline" class="nav-link">Workflow</a>
+        <a href="#editions" class="nav-link">Editions</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#modules" class="btn-primary btn-sm">Explore Calculators</a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <a href="#top">Home</a>
+      <a href="#modules">Calculators</a>
+      <a href="#sandbox">Live Math</a>
+      <a href="#pipeline">Workflow</a>
+      <a href="#editions">Editions</a>
+      <a href="#modules" class="btn-primary">Explore Calculators</a>
+    </div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  </header>
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+
+  <!-- CINEMATIC DEPTH-MASKED HERO -->
+  <section class="hero" id="top">
+    <!-- Layer 1: Twilight industrial structure photograph -->
+    <div class="hero-layer hero-bg" aria-hidden="true">
+      <img src="assets/hero-structure.jpg" alt="" class="hero-img">
+    </div>
+
+    <!-- Subtle top/edge sky polish -->
+    <div class="hero-sky-wash" aria-hidden="true"></div>
+
+    <!-- Layer 2: Monumental condensed typography sitting behind the lower steel peak -->
+    <div class="hero-layer hero-title-wrap" id="heroTitleWrap">
+      <h1 class="hero-display" aria-label="BidBook">BIDBOOK</h1>
+    </div>
+
+    <!-- Layer 3: Foreground steel silhouette overlapping the lower edge of BIDBOOK -->
+    <div class="hero-layer hero-fg" aria-hidden="true">
+      <img src="assets/hero-structure-fg.png" alt="" class="hero-img">
+    </div>
+
+    <!-- Layer 4: Atmospheric bottom vignette for crisp UI legibility -->
+    <div class="hero-vignette" aria-hidden="true"></div>
+
+    <!-- Layer 5: Foreground Hero UI -->
+    <div class="hero-ui">
+      <div class="hero-copy">
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>PIPE SUPPORTS · PIPING ISO · 13-TAB MASTER WORKBOOK</span>
+        </div>
+        <p class="hero-lead">
+          Precision estimating for heavy iron—built for estimators turning raw support sketches and piping ISOs straight into formula-live 13-tab master workbooks.
+        </p>
+        <div class="hero-cta-row">
+          <a href="https://91coupelx-alt.github.io/bidbook-app/" target="_blank" rel="noopener noreferrer" class="btn-primary">Launch Web App ↗</a>
+          <a href="#sandbox" class="btn-ghost btn-hero-glass">Try Live Math</a>
+        </div>
+      </div>
+
+      <div class="hero-cards-area">
+        <div class="hero-cards-grid" id="heroCardsGrid" role="group" aria-label="BidBook Core Modules">
+          <button class="hero-card is-active" type="button" data-module="supports" aria-pressed="true">
+            <img src="assets/card-supports.jpg" alt="Structural steel pipe supports and wide-flange beams at twilight">
+            <div class="hero-card-shade"></div>
+            <div class="hero-card-meta">
+              <span class="card-title">STEEL SUPPORTS</span>
+              <span class="card-spec">54+ AISC · Anchors</span>
+            </div>
+          </button>
+
+          <button class="hero-card" type="button" data-module="piping" aria-pressed="false">
+            <img src="assets/card-piping.jpg" alt="Industrial stainless and carbon steel process piping manifolds">
+            <div class="hero-card-shade"></div>
+            <div class="hero-card-meta">
+              <span class="card-title">PIPING ISO</span>
+              <span class="card-spec">B36.10 · B31.3</span>
+            </div>
+          </button>
+
+          <button class="hero-card" type="button" data-module="drawings" aria-pressed="false">
+            <img src="assets/card-drawings.jpg" alt="Engineering isometric drawings and calipers on a drafting table">
+            <div class="hero-card-shade"></div>
+            <div class="hero-card-meta">
+              <span class="card-title">DRAWING AI</span>
+              <span class="card-spec">Scored Takeoff</span>
+            </div>
+          </button>
+
+          <button class="hero-card" type="button" data-module="master" aria-pressed="false">
+            <img src="assets/card-master.jpg" alt="Monumental structural steel industrial hall at blue hour">
+            <div class="hero-card-shade"></div>
+            <div class="hero-card-meta">
+              <span class="card-title">MASTER BOOK</span>
+              <span class="card-spec">13-Tab Live .xlsx</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="hero-cards-footer">
+          <div class="hero-card-caption" id="heroCardCaption">
+            <span class="caption-tag">01 / 04</span>
+            <span class="caption-text">Operator vs. deposition hours, 54+ AISC/WT shapes &amp; concrete anchors behind a Weld Gate.</span>
+          </div>
+          <div class="carousel-controls">
+            <button type="button" class="icon-btn" id="cardPrev" aria-label="Previous module">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M10.5 3.5L6 8L10.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg>
+            </button>
+            <button type="button" class="icon-btn" id="cardNext" aria-label="Next module">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M5.5 3.5L10 8L5.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TELEMETRY / ENGINEERING AUTHORITY STRIP -->
+  <section class="telemetry-strip" aria-label="Key Engineering Specifications">
+    <div class="container">
+      <div class="telemetry-grid">
+        <div class="telemetry-cell reveal">
+          <span class="telemetry-val">208 WEEKS</span>
+          <span class="telemetry-label">13-Tab Master Schedule Horizon</span>
+          <p class="telemetry-note">1st &amp; 2nd shift craft/staff HeadCount, per diem, escalation, non-labor cashflow &amp; APR carrying cost.</p>
+        </div>
+        <div class="telemetry-cell reveal">
+          <span class="telemetry-val">ASME B36.10</span>
+          <span class="telemetry-label">Pipe Wall, B31.3 &amp; 7 Scope Adders</span>
+          <p class="telemetry-note">OD, wall, ft² surface area, B16.5 flanges, valves, preheat/PWHT, consumables &amp; argon purge CFH.</p>
+        </div>
+        <div class="telemetry-cell reveal">
+          <span class="telemetry-val">54+ AISC</span>
+          <span class="telemetry-label">Shapes, Alloys &amp; Concrete Anchors</span>
+          <p class="telemetry-note">W, C, MC, WT, HSS/TS &amp; pipe stanchions, 1G–6G &amp; CJP/PJP groove welds, Chrome-Moly &amp; rebar scans.</p>
+        </div>
+        <div class="telemetry-cell reveal">
+          <span class="telemetry-val">BYO RATES</span>
+          <span class="telemetry-label">Zero Hardcoded Rate Sheets</span>
+          <p class="telemetry-note">Bring your own .xlsx rate workbook per job. Hand-edited wages win cleanly and flag themselves.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDITORIAL MANIFESTO + INTERACTIVE MODULE EXPLORER -->
+  <section class="section modules-section" id="modules">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-kicker">01 · ARCHITECTURE</span>
+          <h2 class="section-title">BUILT LIKE THE MASTER WORKBOOK.<br>WITHOUT THE FRAGILE CELLS.</h2>
+        </div>
+        <p class="section-sub">
+          Every sheet mirrors how industrial mechanical estimators price bids—specialist support and piping calculators feeding a 13-tab formula-live master workbook, backed by preflight checks and regression tests.
+        </p>
+      </div>
+
+      <div class="module-tabs" role="tablist" aria-label="Module Deep Dive">
+        <button class="mod-tab is-active" type="button" data-panel="supports" role="tab" aria-selected="true" id="tab-supports">
+          <span class="mod-num">01</span>
+          <span class="mod-name">Steel Support Calculator</span>
+        </button>
+        <button class="mod-tab" type="button" data-panel="piping" role="tab" aria-selected="false" id="tab-piping">
+          <span class="mod-num">02</span>
+          <span class="mod-name">Piping Unit Rate Calc</span>
+        </button>
+        <button class="mod-tab" type="button" data-panel="drawings" role="tab" aria-selected="false" id="tab-drawings">
+          <span class="mod-num">03</span>
+          <span class="mod-name">AI Drawing Reader</span>
+        </button>
+        <button class="mod-tab" type="button" data-panel="master" role="tab" aria-selected="false" id="tab-master">
+          <span class="mod-num">04</span>
+          <span class="mod-name">Master Workbook Parity</span>
+        </button>
+      </div>
+
+      <div class="module-stage reveal" id="moduleStage">
+        <!-- Left narrative + interactive sheet sub-view pills -->
+        <div class="module-copy" id="moduleCopy"></div>
+        <!-- Right framed BidBook software UI preview -->
+        <div class="module-visual" id="moduleVisual"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE 3-TAB LIVE MATH SANDBOX -->
+  <section class="section sandbox-section" id="sandbox">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-kicker">02 · LIVE PURE-MATH ENGINE</span>
+          <h2 class="section-title">TEST THE MATH LIVE.<br>BUILT TO AUDIT.</h2>
+        </div>
+        <div class="demo-pill">
+          <span class="demo-dot"></span>
+          <span>ILLUSTRATIVE BASELINE · BRING YOUR OWN .XLSX</span>
+        </div>
+      </div>
+
+      <div class="sandbox-shell reveal">
+        <div class="sandbox-mode-bar" role="tablist" aria-label="Interactive Engine Calculators">
+          <button type="button" class="sb-mode is-active" id="sbTabSchedule" data-sb="schedule" role="tab" aria-selected="true" aria-controls="sbSchedule">
+            <span class="sb-dot"></span>
+            Schedule &amp; OT Fatigue
+          </button>
+          <button type="button" class="sb-mode" id="sbTabWeld" data-sb="weld" role="tab" aria-selected="false" aria-controls="sbWeld">
+            <span class="sb-dot"></span>
+            AISC Structural Weld
+          </button>
+          <button type="button" class="sb-mode" id="sbTabPiping" data-sb="piping" role="tab" aria-selected="false" aria-controls="sbPiping">
+            <span class="sb-dot"></span>
+            Piping ISO · Weld, Alloy &amp; Purge
+          </button>
+        </div>
+
+        <!-- SANDBOX PANEL 1: SCHEDULE & OT FATIGUE -->
+        <div class="sb-panel is-active" id="sbSchedule" role="tabpanel" aria-labelledby="sbTabSchedule">
+          <div class="sb-grid">
+            <div class="sb-controls">
+              <div class="ctrl-group">
+                <div class="ctrl-label" id="schedLabel">
+                  <span>Master Work Schedule</span>
+                  <span class="mono-tag" id="schedBadge">C · 6×10s</span>
+                </div>
+                <div class="sched-pills" id="schedPills" role="group" aria-labelledby="schedLabel">
+                  <button type="button" data-sched="A" aria-pressed="false">5×8s<span>40h</span></button>
+                  <button type="button" data-sched="B" aria-pressed="false">5×10s<span>50h</span></button>
+                  <button type="button" data-sched="C" class="is-active" aria-pressed="true">6×10s<span>60h</span></button>
+                  <button type="button" data-sched="D" aria-pressed="false">6×12s<span>72h</span></button>
+                  <button type="button" data-sched="E" aria-pressed="false">7×12s<span>84h</span></button>
+                </div>
+              </div>
+
+              <div class="ctrl-group">
+                <div class="ctrl-row">
+                  <label class="ctrl-label" for="crewRange">Pipe Fitter &amp; Welder Crew</label>
+                  <span class="ctrl-val" id="crewVal">8 craft</span>
+                </div>
+                <input type="range" id="crewRange" min="2" max="24" step="1" value="8">
+              </div>
+
+              <div class="ctrl-group">
+                <div class="ctrl-row">
+                  <label class="ctrl-label" for="weeksRange">Consecutive Weeks on Schedule</label>
+                  <span class="ctrl-val" id="weeksVal">6 wks</span>
+                </div>
+                <input type="range" id="weeksRange" min="1" max="12" step="1" value="6">
+              </div>
+
+              <div class="ctrl-group">
+                <div class="ctrl-row">
+                  <label class="ctrl-label" for="rateInput">Illustrative ST Plan Rate ($/hr)</label>
+                  <div class="rate-input-wrap">
+                    <span class="rate-prefix">$</span>
+                    <input type="number" id="rateInput" class="rate-num-input" min="40" max="250" step="1" value="100" aria-label="Illustrative straight-time hourly rate">
+                    <span class="rate-suffix">/hr</span>
+                  </div>
+                </div>
+                <input type="range" id="rateRange" min="40" max="250" step="5" value="100" aria-label="Illustrative straight-time hourly rate slider">
+              </div>
+
+              <div class="ctrl-footnote">
+                Illustrative baseline: standard ST/OT/DT assignment (over 40h overtime, Sunday double time) with a 12-week cumulative fatigue model. In BidBook, your imported <code>.xlsx</code> workbook governs every burden and shift diff.
+              </div>
+            </div>
+
+            <div class="sb-output">
+              <div class="kpi-row">
+                <div class="kpi-card">
+                  <span class="kpi-label">Total Paid Hours</span>
+                  <span class="kpi-num" id="outPaidHrs">2,880</span>
+                  <span class="kpi-sub" id="outHrsSplit">1,920 ST · 960 OT · 0 DT</span>
+                </div>
+                <div class="kpi-card accent-card">
+                  <span class="kpi-label">Productivity Index</span>
+                  <span class="kpi-num" id="outPi">0.77 PI</span>
+                  <span class="kpi-sub" id="outLaborAdd">+30.0% suggested labor add</span>
+                </div>
+                <div class="kpi-card">
+                  <span class="kpi-label">Illustrative Bid Total</span>
+                  <span class="kpi-num" id="outBidTotal">$413,021</span>
+                  <span class="kpi-sub">Baseline markups: 4% ST&amp;C, 8% Cont., 12% OH&amp;P</span>
+                </div>
+              </div>
+
+              <!-- ST / OT / DT Hour Split Bar -->
+              <div class="split-block">
+                <div class="split-head">
+                  <span>Weekly Hour Allocation per Craft</span>
+                  <span class="mono-tag" id="outWkTotal">60 hrs / wk</span>
+                </div>
+                <div class="split-bar">
+                  <div class="seg-st" id="segSt" style="width:66.7%">ST 40h</div>
+                  <div class="seg-ot" id="segOt" style="width:33.3%">OT 20h</div>
+                  <div class="seg-dt" id="segDt" style="width:0%"></div>
+                </div>
+              </div>
+
+              <!-- Live 12-Week SVG Productivity Curve -->
+              <div class="chart-block">
+                <div class="split-head">
+                  <span>12-Week Cumulative Fatigue Curve (W1–W12)</span>
+                  <span class="mono-tag" id="outLossPct">23.0% output loss</span>
+                </div>
+                <svg id="mcaaChart" viewBox="0 0 540 186" class="mcaa-svg" role="img" aria-label="12-week cumulative overtime productivity curve"></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SANDBOX PANEL 2: AISC STRUCTURAL WELD GEOMETRY -->
+        <div class="sb-panel" id="sbWeld" role="tabpanel" aria-labelledby="sbTabWeld" hidden>
+          <div class="sb-grid">
+            <div class="sb-controls">
+              <div class="ctrl-group">
+                <label class="ctrl-label" for="aiscSelect">AISC Structural Member (54+ in App)</label>
+                <select id="aiscSelect" class="dark-select">
+                  <option value="W6X15" selected>W6×15 — Wide Flange (5.99")</option>
+                  <option value="W8X18">W8×18 — Wide Flange (8.14")</option>
+                  <option value="W10X33">W10×33 — Wide Flange (9.73")</option>
+                  <option value="C8X11.5">C8×11.5 — Channel (8.00")</option>
+                  <option value="C6X8.2">C6×8.2 — Channel (6.00")</option>
+                  <option value="TS4X4X1/4">TS 4×4×1/4 — Square Tube (4.00")</option>
+                  <option value="L3X3X1/4">L3×3×1/4 — Equal Angle (3.00")</option>
+                </select>
+              </div>
+
+              <div class="ctrl-group">
+                <div class="ctrl-label" id="weldModeLabel">Weld Pattern Mode</div>
+                <div class="sched-pills mode-pills" id="weldModePills" role="group" aria-labelledby="weldModeLabel">
+                  <button type="button" data-wmode="all-around" class="is-active" aria-pressed="true">All-Around</button>
+                  <button type="button" data-wmode="flanges" aria-pressed="false">Both Flanges</button>
+                  <button type="button" data-wmode="web" aria-pressed="false">Web Both Sides</button>
+                </div>
+                <p class="ctrl-helper" id="weldModeNote" hidden>Tube (TS) and Angle (L) sections weld All-Around only.</p>
+              </div>
+
+              <div class="ctrl-group">
+                <div class="ctrl-row">
+                  <label class="ctrl-label" for="supportQty">Identical Support Joints</label>
+                  <span class="ctrl-val" id="supportQtyVal">12 joints</span>
+                </div>
+                <input type="range" id="supportQty" min="1" max="40" step="1" value="12">
+              </div>
+
+              <div class="ctrl-group">
+                <div class="ctrl-label" id="qaLabel">Field Complexity / QA Multiplier</div>
+                <div class="sched-pills mode-pills" id="qaPills" role="group" aria-labelledby="qaLabel">
+                  <button type="button" data-qa="1.0" class="is-active" aria-pressed="true">Standard<span>1.00×</span></button>
+                  <button type="button" data-qa="1.25" aria-pressed="false">Congested<span>1.25×</span></button>
+                  <button type="button" data-qa="1.45" aria-pressed="false">High QA<span>1.45×</span></button>
+                </div>
+              </div>
+
+              <div class="ctrl-footnote">
+                Exact AISC Steel Construction Manual geometry (<code>4·bf + 2·d − 2·tw</code>) from BidBook's <code>memberGeom()</code> engine. Pipe fitters handle fit-up &amp; operator hours while unconfirmed supports wait behind the Weld Gate.
+              </div>
+            </div>
+
+            <div class="sb-output">
+              <div class="weld-stage">
+                <div class="weld-diagram-box">
+                  <span class="mono-tag" id="weldShapeTag">W6X15 · ALL-AROUND</span>
+                  <svg id="aiscSvg" viewBox="0 0 260 220" class="aisc-svg" role="img" aria-label="AISC section weld profile"></svg>
+                  <span class="weld-basis" id="weldBasisText">All-around perimeter of W6X15</span>
+                </div>
+                <div class="weld-metrics">
+                  <div class="kpi-card">
+                    <span class="kpi-label">Weld Length / Joint</span>
+                    <span class="kpi-num" id="outWeldPer">35.48 in</span>
+                    <span class="kpi-sub" id="outSectionDims">d 5.99" · bf 5.99" · tw 0.230"</span>
+                  </div>
+                  <div class="kpi-card accent-card">
+                    <span class="kpi-label">Total Weld Takeoff</span>
+                    <span class="kpi-num" id="outWeldTotal">425.8 in</span>
+                    <span class="kpi-sub" id="outWeldFt">35.5 linear ft across 12 joints</span>
+                  </div>
+                  <div class="kpi-card">
+                    <span class="kpi-label">Operator vs. Deposition Split</span>
+                    <span class="kpi-num" id="outWeldHrs">45.5 hrs</span>
+                    <span class="kpi-sub" id="outWeldSplit">25.1 Operator · 20.4 Deposition (1/4" fillet)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SANDBOX PANEL 3: PIPING ISO · WELD, ALLOY & PURGE -->
+        <div class="sb-panel" id="sbPiping" role="tabpanel" aria-labelledby="sbTabPiping" hidden>
+          <div class="sb-grid">
+            <div class="sb-controls">
+              <div class="ctrl-group">
+                <label class="ctrl-label" for="pipeNps">Nominal Pipe Size (ASME B36.10M)</label>
+                <select id="pipeNps" class="dark-select">
+                  <option value="2">2" NPS — OD 2.375"</option>
+                  <option value="3">3" NPS — OD 3.500"</option>
+                  <option value="4">4" NPS — OD 4.500"</option>
+                  <option value="6" selected>6" NPS — OD 6.625"</option>
+                  <option value="8">8" NPS — OD 8.625"</option>
+                  <option value="10">10" NPS — OD 10.750"</option>
+                  <option value="12">12" NPS — OD 12.750"</option>
+                  <option value="16">16" NPS — OD 16.000"</option>
+                  <option value="20">20" NPS — OD 20.000"</option>
+                  <option value="24">24" NPS — OD 24.000"</option>
+                </select>
+              </div>
+
+              <div class="ctrl-group">
+                <div class="ctrl-label" id="pipeSchedLabel">
+                  <span>Pipe Schedule</span>
+                  <span class="mono-tag" id="pipeSchedTag">SCH 40</span>
+                </div>
+                <div class="sched-pills" id="pipeSchedPills" role="group" aria-labelledby="pipeSchedLabel">
+                  <button type="button" data-psched="STD" aria-pressed="false">STD</button>
+                  <button type="button" data-psched="XS" aria-pressed="false">XS</button>
+                  <button type="button" data-psched="40" class="is-active" aria-pressed="true">40</button>
+                  <button type="button" data-psched="80" aria-pressed="false">80</button>
+                  <button type="button" data-psched="160" aria-pressed="false">160</button>
+                </div>
+              </div>
+
+              <div class="ctrl-group">
+                <label class="ctrl-label" for="pipeAlloy">Material / Alloy Spec</label>
+                <select id="pipeAlloy" class="dark-select">
+                  <option value="cs" selected>Carbon Steel (CS)</option>
+                  <option value="ss">304/316L Stainless</option>
+                  <option value="p22">P11 / P22 Chrome-Moly</option>
+                  <option value="p91">P91 High-Alloy</option>
+                  <option value="inconel">Duplex / Inconel</option>
+                </select>
+              </div>
+
+              <div class="ctrl-group">
+                <div class="ctrl-label" id="pipePosLabel">Weld Position (ASME IX)</div>
+                <div class="sched-pills four-pills" id="pipePosPills" role="group" aria-labelledby="pipePosLabel">
+                  <button type="button" data-ppos="1G" aria-pressed="false">1G<span>Roll</span></button>
+                  <button type="button" data-ppos="2G" aria-pressed="false">2G<span>Horiz</span></button>
+                  <button type="button" data-ppos="5G" class="is-active" aria-pressed="true">5G<span>Fixed</span></button>
+                  <button type="button" data-ppos="6G" aria-pressed="false">6G<span>45°</span></button>
+                </div>
+              </div>
+
+              <div class="ctrl-group">
+                <div class="ctrl-row">
+                  <label class="ctrl-label" for="pipeJoints">Butt Weld Joints</label>
+                  <span class="ctrl-val" id="pipeJointsVal">10 joints</span>
+                </div>
+                <input type="range" id="pipeJoints" min="1" max="50" step="1" value="10">
+              </div>
+
+              <div class="ctrl-footnote">
+                ASME B36.10M exact OD/wall geometry, 37.5° bevel volume, process-aware consumables, and B31.1/B31.3 preheat/PWHT gates. New piping jobs start on Day Shift by default.
+              </div>
+            </div>
+
+            <div class="sb-output">
+              <div class="pipe-stage">
+                <div class="weld-diagram-box">
+                  <span class="mono-tag" id="pipeSpecTag">6" SCH 40 · CS · 5G</span>
+                  <svg id="pipeSvg" viewBox="0 0 260 220" class="aisc-svg" role="img" aria-label="ASME B36.10 pipe bevel and purge cross-section"></svg>
+                  <span class="weld-basis" id="pipeBasisText">ID 6.065" · Circumference 20.81"</span>
+                </div>
+
+                <div class="weld-metrics">
+                  <div class="kpi-card">
+                    <span class="kpi-label">Wall Thickness</span>
+                    <span class="kpi-num" id="outPipeWall">0.280 in</span>
+                    <span class="kpi-sub" id="outPipeGeom">OD 6.625" · 37.5° Bevel 0.070 in²</span>
+                  </div>
+                  <div class="kpi-card accent-card">
+                    <span class="kpi-label">Filler Metal</span>
+                    <span class="kpi-num" id="outPipeFiller">4.5 lbs</span>
+                    <span class="kpi-sub" id="outPipePasses">3 passes / joint · 10 joints</span>
+                  </div>
+                  <div class="kpi-card">
+                    <span class="kpi-label">Illustrative Craft Hrs</span>
+                    <span class="kpi-num" id="outPipeHrs">34.3 hrs</span>
+                    <span class="kpi-sub" id="outPipeSplit">17.6 Welder · 16.7 Pipe Fitter (Day Shift)</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="asme-status-strip" aria-label="ASME B31.1 and B31.3 Thermal and Purge Gates">
+                <div class="asme-chip">
+                  <span class="asme-chip-k">Argon Purge CFH</span>
+                  <span class="asme-chip-v" id="outPipePurge">0 CFH (None)</span>
+                </div>
+                <div class="asme-chip">
+                  <span class="asme-chip-k">Preheat °F</span>
+                  <span class="asme-chip-v" id="outPipePreheat">Ambient (&gt;50°F)</span>
+                </div>
+                <div class="asme-chip">
+                  <span class="asme-chip-k">PWHT Requirement</span>
+                  <span class="asme-chip-v" id="outPipePwht">Not Req. (&lt;0.75")</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PERSISTENT CSV EXPORT BAR -->
+        <div class="sandbox-export-bar" id="sandboxExportBar">
+          <div class="export-meta">
+            <span class="mono-tag">csvexport.js</span>
+            <span>Download RFC-4180 audit trail for the active sandbox calculator</span>
+          </div>
+          <div class="export-actions">
+            <span class="export-status" id="csvExportStatus" role="status" aria-live="polite"></span>
+            <button type="button" id="exportSampleCsv" class="btn-ghost btn-sm">Export Sample CSV</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ASYMMETRIC 4-STAGE PIPELINE -->
+  <section class="section pipeline-section" id="pipeline">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-kicker">03 · WORKFLOW</span>
+          <h2 class="section-title">FROM PDF DRAWING TO<br>13-TAB FORMULA-LIVE EXCEL.</h2>
+        </div>
+        <p class="section-sub">
+          Zero mystery numbers. Every drawing note, hand-edited wage, preflight check, and scope adder stays traceable straight into your customer quote and master workbook copy.
+        </p>
+      </div>
+
+      <div class="pipeline-track" aria-hidden="true">
+        <div class="pipeline-track-fill" id="pipelineTrackFill"></div>
+      </div>
+
+      <div class="pipeline-layout reveal">
+        <div class="pipeline-rail" role="group" aria-label="BidBook Estimating Pipeline Stages">
+          <button type="button" class="pipe-step-btn is-active" data-stage="0" aria-pressed="true">
+            <span class="pipe-index">01</span>
+            <div class="pipe-btn-copy">
+              <strong>Load Rate Sheet</strong>
+              <span>ratesheet.js · Zero hardcoded rates</span>
+            </div>
+            <span class="pipe-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <button type="button" class="pipe-step-btn" data-stage="1" aria-pressed="false">
+            <span class="pipe-index">02</span>
+            <div class="pipe-btn-copy">
+              <strong>Read Drawings &amp; Takeoffs</strong>
+              <span>API or Claude Chat · Scored in testing</span>
+            </div>
+            <span class="pipe-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <button type="button" class="pipe-step-btn" data-stage="2" aria-pressed="false">
+            <span class="pipe-index">03</span>
+            <div class="pipe-btn-copy">
+              <strong>Price Tiers 1–3 &amp; 7 Adders</strong>
+              <span>engine.js · Pure deterministic math</span>
+            </div>
+            <span class="pipe-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <button type="button" class="pipe-step-btn" data-stage="3" aria-pressed="false">
+            <span class="pipe-index">04</span>
+            <div class="pipe-btn-copy">
+              <strong>Fill 13-Tab Master &amp; Export CSV</strong>
+              <span>masterfill.js + csvexport.js</span>
+            </div>
+            <span class="pipe-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <div class="pipeline-trace" id="pipelineTrace" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THREE WAYS TO SHIP -->
+  <section class="section editions-section" id="editions">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-kicker">04 · DISTRIBUTION</span>
+          <h2 class="section-title">ONE PURE-MATH ENGINE.<br>THREE DEPLOYMENT EDITIONS.</h2>
+        </div>
+        <p class="section-sub">
+          All three build from the same deterministic core. Every release must pass the full price regression suite before shipping.
+        </p>
+      </div>
+
+      <div class="editions-grid">
+        <article class="edition-card reveal">
+          <span class="edition-tag">PRODUCTION DESKTOP</span>
+          <h3>Windows Desktop App</h3>
+          <p class="edition-desc">Native Windows installer with local helper server, structured PDF drawing ingestion (needs internet when using API mode), and full 13-tab master workbook filling inside local job folders.</p>
+          <ul class="edition-list">
+            <li>Local helper &amp; native launcher</li>
+            <li>Structured AI reader (in testing) + Claude chat fallback</li>
+            <li>Fills master workbook copies while preserving originals</li>
+          </ul>
+          <div class="edition-foot">
+            <div class="edition-status">
+              <span class="status-dot"></span>
+              <code>BidBook Setup.exe</code>
+              <span class="status-tag">Desktop Installer</span>
+            </div>
+            <a href="#sandbox" class="edition-link">Explore Live Math →</a>
+          </div>
+        </article>
+
+        <article class="edition-card is-featured reveal">
+          <span class="edition-tag">ZERO INSTALL · LIVE NOW</span>
+          <h3>Standalone Web Edition</h3>
+          <p class="edition-desc">Single self-contained browser app running the full Dec 16 pricing engine, 13-tab master parity builder, Goal-Seek solver, and CSV exporter directly in your workstation browser.</p>
+          <ul class="edition-list">
+            <li>Zero backend storage of private bid data</li>
+            <li>Instant launch—bring your own .xlsx rate sheet</li>
+            <li>Full regression-tested Tiers 1–3 &amp; 7 scope adders</li>
+          </ul>
+          <div class="edition-foot edition-foot-cta">
+            <a href="https://91coupelx-alt.github.io/bidbook-app/" target="_blank" rel="noopener noreferrer" class="btn-primary">Launch Web App ↗</a>
+            <span class="edition-artifact"><code>BidBook.html</code> · Client-side</span>
+          </div>
+        </article>
+
+        <article class="edition-card reveal">
+          <span class="edition-tag">OUTSIDE EVALUATION</span>
+          <h3>Zero-Rate Tester Build</h3>
+          <p class="edition-desc">Stripped cleanly of starter unit rates and proprietary wage tables so outside estimators and peer reviewers can drop in their own sheets and audit every calculation safely.</p>
+          <ul class="edition-list">
+            <li>Blank rate tables enforced by regression test</li>
+            <li>Complete 13-tab master parity &amp; preflight checks</li>
+            <li>Purpose-built for field peer review before rollout</li>
+          </ul>
+          <div class="edition-foot">
+            <div class="edition-status">
+              <span class="status-dot"></span>
+              <code>BidBook Setup - tester (blank rates).exe</code>
+              <span class="status-tag">Zero-Rate Eval</span>
+            </div>
+            <a href="#modules" class="edition-link">Inspect 13-Tab Parity →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARCHITECTURAL BLUEPRINT CLOSING CTA -->
+  <section class="closing-cta">
+    <div class="closing-blueprint-grid" aria-hidden="true"></div>
+    <div class="closing-forge-glow" aria-hidden="true"></div>
+    <div class="closing-watermark" aria-hidden="true">BIDBOOK</div>
+    <div class="container closing-inner reveal">
+      <span class="section-kicker">READY FOR THE NEXT BID</span>
+      <h2 class="closing-title">EVERY WELD.<br>EVERY HOUR.<br>FORMULA-LIVE.</h2>
+      <p class="closing-sub">
+        Purpose-built for industrial pipe fitters, structural estimators, and project leads who refuse to gamble margins on fragile spreadsheets.
+      </p>
+      <div class="hero-cta-row">
+        <a href="https://91coupelx-alt.github.io/bidbook-app/" target="_blank" rel="noopener noreferrer" class="btn-primary">Launch Web App ↗</a>
+        <a href="#sandbox" class="btn-ghost">Try Live Math Sandbox</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-word">BIDBOOK</span>
+        <span class="footer-note">Industrial Mechanical &amp; Structural Estimating Suite</span>
+      </div>
+      <div class="footer-links">
+        <a href="#modules">Calculators</a>
+        <a href="#sandbox">Live Math</a>
+        <a href="#pipeline">Workflow</a>
+        <a href="#editions">Editions</a>
+      </div>
+      <div class="footer-meta">
+        <span>Pure-Math Engine · Zero Hardcoded Rate Sheets · Bring Your Own .xlsx</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
