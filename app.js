@@ -687,6 +687,12 @@
       moduleCopy.classList.remove('module-swap');
       void moduleCopy.offsetWidth;
       moduleCopy.classList.add('module-swap');
+      const launchLabels = {
+        supports: 'Open Steel Support Calculator in BidBook →',
+        piping: 'Open Piping Calculator in BidBook →',
+        drawings: 'Open Drawing Reader in BidBook →',
+        master: 'Open Master Workbook in BidBook →'
+      };
       moduleCopy.innerHTML = `
         <div>
           <span class="mod-badge${m.testing ? ' is-testing' : ''}">${m.badge}</span>
@@ -702,6 +708,9 @@
             ${m.sheets.map((s, idx) => `
               <button type="button" class="sheet-pill${s.feed ? ' is-feed' : ''}${idx === activeSubSheetIdx ? ' is-active' : ''}" data-sidx="${idx}" role="tab" aria-selected="${idx === activeSubSheetIdx}">${s.name}</button>
             `).join('')}
+          </div>
+          <div class="mod-launch-row">
+            <a href="app/?sheet=${encodeURIComponent(key)}" class="btn-primary btn-sm">${launchLabels[key] || 'Open in BidBook →'}</a>
           </div>
         </div>
       `;

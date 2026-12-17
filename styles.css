@@ -823,6 +823,14 @@ code {
   gap: 7px;
 }
 
+.mod-launch-row {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
 .sheet-pill {
   font-family: var(--font-mono);
   font-size: 11px;
